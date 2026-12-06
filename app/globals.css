@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: light --default, dark --prefersdark;
+}
+
+/* CommunityCare light theme: white cards on a soft grey background */
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-base-100: #ffffff;
+  --color-base-200: #f7f7f7;
+  --color-base-300: #ececec;
+  --color-base-content: #2f3a4b;
+
+  --color-primary: #e0a800;
+  --color-primary-content: #24303f;
+  --color-secondary: #2f3a4b;
+  --color-secondary-content: #ffffff;
+  --color-accent: #e0a800;
+  --color-accent-content: #24303f;
+  --color-neutral: #2f3a4b;
+  --color-neutral-content: #ffffff;
+
+  --color-info: #3b82f6;
+  --color-info-content: #ffffff;
+  --color-success: #16a34a;
+  --color-success-content: #ffffff;
+  --color-warning: #d97706;
+  --color-warning-content: #ffffff;
+  --color-error: #dc2626;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* CommunityCare dark theme: deep navy surfaces, same gold accent */
+@plugin "daisyui/theme" {
+  name: "dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: dark;
+
+  --color-base-100: #1b2230;
+  --color-base-200: #141a24;
+  --color-base-300: #2a3444;
+  --color-base-content: #e8ebf0;
+
+  --color-primary: #e0a800;
+  --color-primary-content: #1b2230;
+  --color-secondary: #2f3a4b;
+  --color-secondary-content: #ffffff;
+  --color-accent: #e0a800;
+  --color-accent-content: #1b2230;
+  --color-neutral: #2f3a4b;
+  --color-neutral-content: #ffffff;
+
+  --color-info: #60a5fa;
+  --color-info-content: #10233f;
+  --color-success: #34d399;
+  --color-success-content: #06281c;
+  --color-warning: #fbbf24;
+  --color-warning-content: #2b1c02;
+  --color-error: #f87171;
+  --color-error-content: #2d0b0b;
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@theme inline {
+  --font-sans: var(--font-open-sans);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+}
