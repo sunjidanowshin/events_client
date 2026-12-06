@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CommunityCare">
+  <rect width="64" height="64" rx="14" fill="#2F3A4B" />
+  <path
+    d="M32 49S16.5 39.4 16.5 28.6A8.6 8.6 0 0 1 32 23.4a8.6 8.6 0 0 1 15.5 5.2C47.5 39.4 32 49 32 49Z"
+    fill="#E0A800"
+  />
+</svg>
