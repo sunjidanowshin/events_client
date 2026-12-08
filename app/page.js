@@ -211,7 +211,6 @@ export default function HomePage() {
                 <img
                   src={photo.src}
                   alt={photo.alt}
-                  loading="lazy"
                   className="h-full w-full object-cover transition duration-500 hover:scale-105"
                 />
               </div>
