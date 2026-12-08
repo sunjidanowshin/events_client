@@ -12,6 +12,7 @@ export default function UpcomingEventsPage() {
         eyebrow="Get involved"
         title="Upcoming Events"
         text="Cleanup drives, plantation days, donation campaigns and clothes distributions will be listed here."
+        level={1}
       />
 
       <div className="mt-12 flex flex-col items-center justify-center rounded-3xl border border-dashed border-base-300 bg-base-100 px-6 py-16 text-center">
