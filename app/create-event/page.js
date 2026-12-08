@@ -1,6 +1,6 @@
-import { FiPlusCircle } from "react-icons/fi";
-import PrivatePlaceholder from "@/components/PrivatePlaceholder";
+import CreateEventForm from "@/components/events/CreateEventForm";
 import PrivateRoute from "@/components/PrivateRoute";
+import SectionHeading from "@/components/SectionHeading";
 
 export const metadata = {
   title: "Create Event",
@@ -9,11 +9,18 @@ export const metadata = {
 export default function CreateEventPage() {
   return (
     <PrivateRoute path="/create-event">
-      <PrivatePlaceholder
-        icon={FiPlusCircle}
-        title="Create Event"
-        text="The form for adding a new community event will be built in the next step. Soon you will be able to add a title, date, location, image and description."
-      />
+      <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <SectionHeading
+          eyebrow="Host an event"
+          title="Create Event"
+          text="Add the details below and invite the community to join your cause."
+          level={1}
+        />
+
+        <div className="mt-10 rounded-3xl border border-base-300 bg-base-100 p-6 shadow-sm sm:p-8">
+          <CreateEventForm />
+        </div>
+      </section>
     </PrivateRoute>
   );
 }
