@@ -45,6 +45,7 @@ Open http://localhost:3000.
 | `BETTER_AUTH_URL` | Yes | Base URL used by BetterAuth, for example `http://localhost:3000` |
 | `BETTER_AUTH_TRUSTED_ORIGINS` | Yes | Allowed origins, comma separated |
 | `BETTER_AUTH_SECRET` | Yes | Random secret used to sign sessions |
+| `JWT_SECRET` | Yes | Shared secret used to sign API tokens, must match the server |
 | `MONGODB_URI` | Yes | MongoDB Atlas connection string |
 | `MONGODB_DB` | Yes | Database name, `communitycare` |
 | `GOOGLE_CLIENT_ID` | Yes | OAuth client ID from Google Cloud Console |
@@ -56,18 +57,22 @@ Open http://localhost:3000.
 ```
 app/
   api/auth/[...all]/route.js   BetterAuth API route
+  api/token/route.js           Creates a JWT for the Express API
   create-event/                Private create event page
+  events/                      Public event list
+  events/[id]/                 Public event details page
   joined-events/               Private joined events page
   login/                       Login page
   manage-events/               Private manage events page
   register/                    Register page
-  upcoming-events/             Public upcoming events page
+  upcoming-events/             Old link that redirects to /events
   globals.css                  Tailwind, DaisyUI and custom themes
   layout.js                    Font, navbar, footer and theme script
   page.js                      Home page with banner, features and gallery
   not-found.js                 Custom 404 page
 components/
   auth/                        Login and register forms
+  events/                      Event cards, forms, filters and tables
   Footer.jsx                   Footer with links and contact details
   Navbar.jsx                   Navbar with profile dropdown
   NewsletterForm.jsx           Newsletter input with toast
@@ -75,8 +80,11 @@ components/
   ThemeToggle.jsx              Light and dark theme switch
   ToastProvider.jsx            react-hot-toast setup
 lib/
+  api.js                       Fetch helper with JWT and 401 handling
   auth.js                      BetterAuth server config
   auth-client.js               BetterAuth React client
+  events.js                    Event types and form validation
+  format.js                    Date helpers
   mongodb.js                   MongoDB connection
   validation.js                Email, password and redirect checks
 proxy.js                       Fast route guard for private pages

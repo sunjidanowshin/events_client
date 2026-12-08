@@ -87,11 +87,12 @@ Add each one for **Production** in Vercel. Add the same values for **Preview** i
 | `BETTER_AUTH_URL` | Your Vercel project domain, from **Settings** > **Domains**, no trailing slash | `https://communitycare-client.vercel.app` |
 | `BETTER_AUTH_TRUSTED_ORIGINS` | Same URL. Add more origins comma separated if needed | `https://communitycare-client.vercel.app` |
 | `BETTER_AUTH_SECRET` | Generate a random string on your computer (command below) | `k3Jd...` |
+| `JWT_SECRET` | Same value as the Express API server | `a8Fk...` |
 | `MONGODB_URI` | MongoDB Atlas, **Connect** > **Drivers** | `mongodb+srv://.../communitycare?...` |
 | `MONGODB_DB` | The database name you chose in Atlas | `communitycare` |
 | `GOOGLE_CLIENT_ID` | Google Cloud Console, **Credentials** > OAuth client | `1234567890-abc.apps.googleusercontent.com` |
 | `GOOGLE_CLIENT_SECRET` | Google Cloud Console, same OAuth client | `GOCSPX-...` |
-| `NEXT_PUBLIC_API_URL` | Your Express API URL (Render or similar). Not built yet, use a placeholder for now | `https://your-api.onrender.com` |
+| `NEXT_PUBLIC_API_URL` | Your deployed Express API URL | `https://your-api.onrender.com` |
 
 Generate the auth secret with one of these:
 
