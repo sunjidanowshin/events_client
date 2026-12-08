@@ -57,17 +57,30 @@ Open http://localhost:3000.
 ```
 app/
   api/auth/[...all]/route.js   BetterAuth API route
+  create-event/                Private create event page
+  joined-events/               Private joined events page
+  login/                       Login page
+  manage-events/               Private manage events page
+  register/                    Register page
+  upcoming-events/             Public upcoming events page
   globals.css                  Tailwind, DaisyUI and custom themes
   layout.js                    Font, navbar, footer and theme script
-  page.js                      Home page
-  not-found.js                 Simple 404 page
+  page.js                      Home page with banner, features and gallery
+  not-found.js                 Custom 404 page
 components/
+  auth/                        Login and register forms
+  Footer.jsx                   Footer with links and contact details
+  Navbar.jsx                   Navbar with profile dropdown
+  NewsletterForm.jsx           Newsletter input with toast
+  PrivateRoute.jsx             Server-side session check
   ThemeToggle.jsx              Light and dark theme switch
   ToastProvider.jsx            react-hot-toast setup
 lib/
   auth.js                      BetterAuth server config
   auth-client.js               BetterAuth React client
   mongodb.js                   MongoDB connection
+  validation.js                Email, password and redirect checks
+proxy.js                       Fast route guard for private pages
 ```
 
 ## Scripts

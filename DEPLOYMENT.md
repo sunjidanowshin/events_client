@@ -106,7 +106,7 @@ openssl rand -base64 32
 node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
 ```
 
-`BETTER_AUTH_URL` and `NEXT_PUBLIC_APP_URL` must match the domain users open in the browser. If they do not match, login and session cookies fail.
+`BETTER_AUTH_URL` and `BETTER_AUTH_TRUSTED_ORIGINS` must match the domain users open in the browser. If they do not match, login and session cookies fail. Keep `NEXT_PUBLIC_APP_URL` on the same domain so public links point to the right place.
 
 ## 6. Finish the URL setup
 
