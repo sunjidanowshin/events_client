@@ -2,7 +2,6 @@ import Link from "next/link";
 import {
   FiArrowRight,
   FiBookmark,
-  FiCalendar,
   FiMoon,
   FiPlusCircle,
   FiSettings,
@@ -10,6 +9,7 @@ import {
   FiUsers,
 } from "react-icons/fi";
 import NewsletterForm from "@/components/NewsletterForm";
+import RecentEvents from "@/components/events/RecentEvents";
 import SectionHeading from "@/components/SectionHeading";
 
 const features = [
@@ -104,7 +104,7 @@ export default function HomePage() {
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/upcoming-events" className="btn btn-primary btn-lg gap-2">
+              <Link href="/events" className="btn btn-primary btn-lg gap-2">
                 Explore Events
                 <FiArrowRight />
               </Link>
@@ -177,18 +177,11 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="Fresh from the community"
             title="Recent Upcoming Events"
-            text="The latest events added by community members will appear here."
+            text="The latest events added by community members, sorted by the event date."
           />
 
-          <div className="mt-12 flex min-h-[260px] flex-col items-center justify-center rounded-3xl border border-dashed border-base-300 bg-base-100 px-6 py-14 text-center">
-            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/15 text-primary">
-              <FiCalendar className="text-3xl" />
-            </span>
-            <h3 className="mt-5 text-xl font-bold text-base-content">Event cards coming next</h3>
-            <p className="mt-2 max-w-md text-sm leading-6 text-base-content/65">
-              This space is ready for the six most recent upcoming events. They will be loaded from
-              the database in the next step.
-            </p>
+          <div className="mt-12">
+            <RecentEvents />
           </div>
         </div>
       </section>
