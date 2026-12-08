@@ -1,7 +1,6 @@
 import { Open_Sans } from "next/font/google";
-import Link from "next/link";
 import { FaHandsHelping } from "react-icons/fa";
-import ThemeToggle from "@/components/ThemeToggle";
+import Navbar from "@/components/Navbar";
 import ToastProvider from "@/components/ToastProvider";
 import "./globals.css";
 
@@ -43,19 +42,7 @@ export default function RootLayout({ children }) {
       </head>
       <body className={`${openSans.variable} font-sans antialiased`}>
         <div className="flex min-h-screen flex-col bg-base-200">
-          <header className="navbar bg-secondary px-4 text-secondary-content shadow-sm sm:px-6 lg:px-8">
-            <div className="flex flex-1 items-center">
-              <Link href="/" className="flex items-center gap-2">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-content">
-                  <FaHandsHelping className="text-lg" />
-                </span>
-                <span className="text-xl font-bold tracking-tight">CommunityCare</span>
-              </Link>
-            </div>
-            <div className="flex items-center gap-2">
-              <ThemeToggle />
-            </div>
-          </header>
+          <Navbar />
 
           <main className="flex-1">{children}</main>
 
