@@ -1,5 +1,5 @@
 import { Open_Sans } from "next/font/google";
-import { FaHandsHelping } from "react-icons/fa";
+import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import ToastProvider from "@/components/ToastProvider";
 import "./globals.css";
@@ -46,22 +46,7 @@ export default function RootLayout({ children }) {
 
           <main className="flex-1">{children}</main>
 
-          <footer className="bg-secondary px-4 py-8 text-secondary-content sm:px-6 lg:px-8">
-            <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row">
-              <div className="flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-content">
-                  <FaHandsHelping />
-                </span>
-                <span className="text-lg font-bold">CommunityCare</span>
-              </div>
-              <p className="text-center text-sm text-white/70 sm:text-right">
-                Small acts, stronger communities.
-              </p>
-            </div>
-            <div className="mx-auto mt-6 max-w-6xl border-t border-white/15 pt-4 text-center text-xs text-white/60">
-              &copy; {new Date().getFullYear()} CommunityCare. All rights reserved.
-            </div>
-          </footer>
+          <Footer />
         </div>
         <ToastProvider />
       </body>
