@@ -76,7 +76,7 @@ If you later add a custom domain, add its JavaScript origin and the same callbac
 5. Open **Environment Variables** and add every variable from the table below.
 6. Click **Deploy** and wait for the build to finish.
 
-For the first deploy, you can use placeholder values for the two URL variables and `NEXT_PUBLIC_API_URL`, because the app does not use the API server yet.
+For the first deploy, you can use placeholder values for the URL variables and `NEXT_PUBLIC_API_URL`, because the app does not use the API server yet.
 
 ## 5. Environment variables
 
@@ -84,8 +84,7 @@ Add each one for **Production** in Vercel. Add the same values for **Preview** i
 
 | Name | Where to get it | Example |
 | --- | --- | --- |
-| `NEXT_PUBLIC_APP_URL` | Your Vercel project domain, from **Settings** > **Domains** | `https://communitycare-client.vercel.app` |
-| `BETTER_AUTH_URL` | Same as `NEXT_PUBLIC_APP_URL`, no trailing slash | `https://communitycare-client.vercel.app` |
+| `BETTER_AUTH_URL` | Your Vercel project domain, from **Settings** > **Domains**, no trailing slash | `https://communitycare-client.vercel.app` |
 | `BETTER_AUTH_TRUSTED_ORIGINS` | Same URL. Add more origins comma separated if needed | `https://communitycare-client.vercel.app` |
 | `BETTER_AUTH_SECRET` | Generate a random string on your computer (command below) | `k3Jd...` |
 | `MONGODB_URI` | MongoDB Atlas, **Connect** > **Drivers** | `mongodb+srv://.../communitycare?...` |
@@ -106,20 +105,19 @@ openssl rand -base64 32
 node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
 ```
 
-`BETTER_AUTH_URL` and `BETTER_AUTH_TRUSTED_ORIGINS` must match the domain users open in the browser. If they do not match, login and session cookies fail. Keep `NEXT_PUBLIC_APP_URL` on the same domain so public links point to the right place.
+`BETTER_AUTH_URL` and `BETTER_AUTH_TRUSTED_ORIGINS` must match the domain users open in the browser. If they do not match, login and session cookies fail. The server also accepts `http://localhost:3000` and the deployed app URL out of the box.
 
 ## 6. Finish the URL setup
 
 1. After the first deploy, open the project in Vercel and go to **Settings** > **Domains**.
 2. Copy the exact production domain, for example `communitycare-client.vercel.app`.
 3. Go to **Settings** > **Environment Variables** and update:
-   - `NEXT_PUBLIC_APP_URL`
    - `BETTER_AUTH_URL`
    - `BETTER_AUTH_TRUSTED_ORIGINS`
 4. Add the same domain to the Google OAuth client:
    - JavaScript origin: `https://communitycare-client.vercel.app`
    - Redirect URI: `https://communitycare-client.vercel.app/api/auth/callback/google`
-5. Go to **Deployments**, open the latest one, and click **Redeploy**. `NEXT_PUBLIC_*` values are baked in at build time, so a redeploy is required after changing them.
+5. Go to **Deployments**, open the latest one, and click **Redeploy** so the new environment values are picked up.
 
 ## 7. Check the deployment
 

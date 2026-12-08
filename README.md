@@ -42,8 +42,7 @@ Open http://localhost:3000.
 
 | Name | Required | What it is |
 | --- | --- | --- |
-| `NEXT_PUBLIC_APP_URL` | Yes | Public URL of the app, for example `http://localhost:3000` |
-| `BETTER_AUTH_URL` | Yes | Base URL used by BetterAuth, same as the app URL |
+| `BETTER_AUTH_URL` | Yes | Base URL used by BetterAuth, for example `http://localhost:3000` |
 | `BETTER_AUTH_TRUSTED_ORIGINS` | Yes | Allowed origins, comma separated |
 | `BETTER_AUTH_SECRET` | Yes | Random secret used to sign sessions |
 | `MONGODB_URI` | Yes | MongoDB Atlas connection string |
