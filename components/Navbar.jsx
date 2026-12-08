@@ -82,9 +82,9 @@ export default function Navbar() {
 
         <nav className="hidden items-center gap-1 md:flex">
           <Link
-            href="/upcoming-events"
-            aria-current={pathname === "/upcoming-events" ? "page" : undefined}
-            className={linkClass(pathname, "/upcoming-events")}
+            href="/events"
+            aria-current={pathname === "/events" ? "page" : undefined}
+            className={linkClass(pathname, "/events")}
           >
             Upcoming Events
           </Link>
@@ -184,10 +184,10 @@ export default function Navbar() {
           <ul className="menu w-full gap-1 p-0 text-secondary-content">
             <li>
               <Link
-                href="/upcoming-events"
+                href="/events"
                 onClick={() => setMobileOpen(false)}
                 className={
-                  pathname === "/upcoming-events"
+                  pathname === "/events"
                     ? "font-semibold text-primary"
                     : "text-white/85 hover:text-primary"
                 }

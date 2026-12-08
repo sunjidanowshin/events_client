@@ -6,7 +6,7 @@ import Brand from "@/components/Brand";
 
 const quickLinks = [
   { href: "/", label: "Home" },
-  { href: "/upcoming-events", label: "Upcoming Events" },
+  { href: "/events", label: "Upcoming Events" },
   { href: "/create-event", label: "Create Event" },
   { href: "/joined-events", label: "Joined Events" },
 ];

@@ -14,7 +14,7 @@ export default function PrivatePlaceholder({ icon: Icon, title, text }) {
           {title}
         </h1>
         <p className="mt-3 max-w-xl text-base leading-7 text-base-content/65">{text}</p>
-        <Link href="/upcoming-events" className="btn btn-primary mt-7">
+        <Link href="/events" className="btn btn-primary mt-7">
           Browse events
         </Link>
       </div>

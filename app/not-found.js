@@ -21,7 +21,7 @@ export default function NotFound() {
             <FiHome />
             Back to home
           </Link>
-          <Link href="/upcoming-events" className="btn btn-outline gap-2">
+          <Link href="/events" className="btn btn-outline gap-2">
             <FiCompass />
             Explore events
           </Link>
