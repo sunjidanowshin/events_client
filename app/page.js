@@ -9,6 +9,7 @@ import {
   FiUsers,
 } from "react-icons/fi";
 import NewsletterForm from "@/components/NewsletterForm";
+import RegisterOrCreateLink from "@/components/RegisterOrCreateLink";
 import EventImage from "@/components/events/EventImage";
 import RecentEvents from "@/components/events/RecentEvents";
 import SectionHeading from "@/components/SectionHeading";
@@ -109,12 +110,7 @@ export default function HomePage() {
                 Explore Events
                 <FiArrowRight />
               </Link>
-              <Link
-                href="/register"
-                className="btn btn-outline btn-lg border-white/40 text-white hover:border-white hover:bg-white hover:text-secondary"
-              >
-                Join Now
-              </Link>
+              <RegisterOrCreateLink className="btn btn-outline btn-lg border-white/40 text-white hover:border-white hover:bg-white hover:text-secondary" />
             </div>
 
             <div className="mt-8 flex flex-wrap gap-2">

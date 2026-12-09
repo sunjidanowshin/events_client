@@ -3,6 +3,7 @@ import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { FiMail, FiMapPin, FiPhone } from "react-icons/fi";
 import Brand from "@/components/Brand";
+import RegisterOrCreateLink from "@/components/RegisterOrCreateLink";
 
 const quickLinks = [
   { href: "/", label: "Home" },
@@ -93,9 +94,11 @@ export default function Footer() {
               Every helping hand counts. Join an upcoming event or create one for a cause close to
               your heart.
             </p>
-            <Link href="/register" className="btn btn-primary btn-sm mt-4">
-              Join the community
-            </Link>
+            <RegisterOrCreateLink
+              loggedOutLabel="Join the community"
+              loggedInLabel="Create an event"
+              className="btn btn-primary btn-sm mt-4"
+            />
           </div>
         </div>
       </div>
