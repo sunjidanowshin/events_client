@@ -16,6 +16,7 @@ import {
 } from "react-icons/fi";
 import Brand from "@/components/Brand";
 import ThemeToggle from "@/components/ThemeToggle";
+import { getErrorMessage } from "@/lib/api";
 import { signOut, useSession } from "@/lib/auth-client";
 
 const privateLinks = [
@@ -37,12 +38,17 @@ export default function Navbar() {
   const { data: session, isPending } = useSession();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
+  const [avatarFailed, setAvatarFailed] = useState(false);
 
   const user = session?.user;
 
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    setAvatarFailed(false);
+  }, [user?.image]);
 
   const handleLogout = async () => {
     setLoggingOut(true);
@@ -51,7 +57,7 @@ export default function Navbar() {
     setMobileOpen(false);
 
     if (error) {
-      toast.error(error.message || "Could not log you out. Please try again.");
+      toast.error(getErrorMessage(error, "Could not log you out. Please try again."));
       return;
     }
 
@@ -62,9 +68,14 @@ export default function Navbar() {
 
   const avatar = user ? (
     <span className="flex h-9 w-9 overflow-hidden rounded-full bg-primary text-primary-content ring-2 ring-primary/60">
-      {user.image ? (
+      {user.image && !avatarFailed ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={user.image} alt={user.name || "Profile picture"} className="h-full w-full object-cover" />
+        <img
+          src={user.image}
+          alt={user.name || "Profile picture"}
+          onError={() => setAvatarFailed(true)}
+          className="h-full w-full object-cover"
+        />
       ) : (
         <span className="flex h-full w-full items-center justify-center text-sm font-bold">
           {(user.name || "U").charAt(0).toUpperCase()}
