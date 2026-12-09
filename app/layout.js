@@ -11,13 +11,55 @@ const openSans = Open_Sans({
   display: "swap",
 });
 
+const fallbackSiteUrl = "https://events-client-ashy.vercel.app";
+
+function metadataBaseUrl() {
+  try {
+    return new URL(process.env.BETTER_AUTH_URL || fallbackSiteUrl);
+  } catch {
+    return new URL(fallbackSiteUrl);
+  }
+}
+
 export const metadata = {
+  metadataBase: metadataBaseUrl(),
   title: {
     default: "CommunityCare",
     template: "%s | CommunityCare",
   },
   description:
     "CommunityCare is a social development events platform to create, join and track community service events.",
+  applicationName: "CommunityCare",
+  keywords: [
+    "community service",
+    "volunteer events",
+    "cleanup drive",
+    "tree plantation",
+    "donation campaign",
+    "Dhaka",
+  ],
+  openGraph: {
+    type: "website",
+    siteName: "CommunityCare",
+    title: "CommunityCare",
+    description:
+      "Find local cleanup drives, plantation days, donation campaigns and winter clothes distributions. Join a cause or start your own event.",
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "CommunityCare",
+    description:
+      "Find local cleanup drives, plantation days, donation campaigns and winter clothes distributions.",
+  },
+  icons: {
+    icon: "/icon.svg",
+  },
+};
+
+export const viewport = {
+  themeColor: "#e0a800",
+  colorScheme: "light dark",
 };
 
 // Runs before the page paints so the saved theme is applied without a flash.
@@ -36,7 +78,7 @@ const themeScript = `
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning>
+    <html lang="en" data-theme="light" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
