@@ -1,13 +1,21 @@
 import LoginForm from "@/components/auth/LoginForm";
+import { getServerSession } from "@/lib/session";
 import { safeRedirect } from "@/lib/validation";
+import { redirect } from "next/navigation";
 
 export const metadata = {
   title: "Login",
 };
 
 export default async function LoginPage({ searchParams }) {
-  const params = (await searchParams) || {};
-  const redirect = Array.isArray(params.redirect) ? params.redirect[0] : params.redirect;
+  const session = await getServerSession();
 
-  return <LoginForm redirectTo={safeRedirect(redirect)} />;
+  if (session) {
+    redirect("/");
+  }
+
+  const params = (await searchParams) || {};
+  const redirectTo = Array.isArray(params.redirect) ? params.redirect[0] : params.redirect;
+
+  return <LoginForm redirectTo={safeRedirect(redirectTo)} />;
 }
