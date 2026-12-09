@@ -1,3 +1,8 @@
+"use client";
+
+import { useState } from "react";
+import { FiEye, FiEyeOff } from "react-icons/fi";
+
 export default function FormField({
   label,
   name,
@@ -11,6 +16,11 @@ export default function FormField({
   autoComplete,
   disabled = false,
 }) {
+  const [visible, setVisible] = useState(false);
+  const isPassword = type === "password";
+  const inputType = isPassword && visible ? "text" : type;
+  const description = error ? `${name}-error` : hint ? `${name}-hint` : "";
+
   return (
     <div>
       <label htmlFor={name} className="mb-1.5 block text-sm font-semibold text-base-content">
@@ -23,23 +33,40 @@ export default function FormField({
         <input
           id={name}
           name={name}
-          type={type}
+          type={inputType}
           value={value}
           onChange={onChange}
           placeholder={placeholder}
           autoComplete={autoComplete}
           disabled={disabled}
           aria-invalid={error ? "true" : "false"}
-          aria-describedby={error ? `${name}-error` : undefined}
-          className={`input w-full ${Icon ? "pl-10" : ""} ${error ? "input-error" : ""}`}
+          aria-describedby={description || undefined}
+          className={`input w-full ${Icon ? "pl-10" : ""} ${isPassword ? "pr-11" : ""} ${
+            error ? "input-error" : ""
+          }`}
         />
+        {isPassword ? (
+          <button
+            type="button"
+            onClick={() => setVisible((current) => !current)}
+            disabled={disabled}
+            aria-label={visible ? `Hide ${label.toLowerCase()}` : `Show ${label.toLowerCase()}`}
+            aria-pressed={visible}
+            title={visible ? "Hide password" : "Show password"}
+            className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-base-content/55 transition hover:bg-base-200 hover:text-base-content disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {visible ? <FiEyeOff /> : <FiEye />}
+          </button>
+        ) : null}
       </div>
       {error ? (
         <p id={`${name}-error`} className="mt-1.5 text-xs font-medium text-error">
           {error}
         </p>
       ) : hint ? (
-        <p className="mt-1.5 text-xs text-base-content/60">{hint}</p>
+        <p id={`${name}-hint`} className="mt-1.5 text-xs text-base-content/60">
+          {hint}
+        </p>
       ) : null}
     </div>
   );
