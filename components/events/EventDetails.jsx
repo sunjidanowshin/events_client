@@ -13,7 +13,7 @@ import {
 } from "react-icons/fi";
 import EventImage from "@/components/events/EventImage";
 import EventTypeBadge from "@/components/events/EventTypeBadge";
-import { apiRequest } from "@/lib/api";
+import { apiRequest, getErrorMessage } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
 import { formatEventDate, isPastEvent } from "@/lib/format";
 
@@ -55,7 +55,7 @@ export default function EventDetails({ id }) {
         if (active) setEvent(data);
       })
       .catch((requestError) => {
-        if (active) setError(requestError.message);
+        if (active) setError(getErrorMessage(requestError));
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -76,9 +76,11 @@ export default function EventDetails({ id }) {
     try {
       const data = await apiRequest(`/events/${id}/join`, { method: "POST", auth: true });
       setJoined(true);
-      toast.success(data.message || "Joined event successfully");
+      toast.success(
+        typeof data?.message === "string" ? data.message : "Joined event successfully"
+      );
     } catch (requestError) {
-      toast.error(requestError.message);
+      toast.error(getErrorMessage(requestError));
     } finally {
       setJoining(false);
     }

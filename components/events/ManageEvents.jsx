@@ -8,7 +8,7 @@ import EventForm from "@/components/events/EventForm";
 import EventImage from "@/components/events/EventImage";
 import EventTypeBadge from "@/components/events/EventTypeBadge";
 import Modal from "@/components/events/Modal";
-import { apiRequest } from "@/lib/api";
+import { apiRequest, getErrorMessage } from "@/lib/api";
 import { formatEventDate } from "@/lib/format";
 
 function ManageSkeleton() {
@@ -45,10 +45,10 @@ export default function ManageEvents() {
 
     try {
       const data = await apiRequest("/my-events", { auth: true });
-      setEvents(Array.isArray(data) ? data : []);
+      setEvents(Array.isArray(data) ? data.filter((event) => event && event._id) : []);
     } catch (requestError) {
-      setError(requestError.message);
-      toast.error(requestError.message);
+      setError(getErrorMessage(requestError));
+      toast.error(getErrorMessage(requestError));
     } finally {
       setLoading(false);
     }
@@ -65,11 +65,13 @@ export default function ManageEvents() {
         body: values,
         auth: true,
       });
-      toast.success(data.message || "Event updated successfully");
+      toast.success(
+        typeof data?.message === "string" ? data.message : "Event updated successfully"
+      );
       setEditing(null);
       await loadEvents();
     } catch (requestError) {
-      toast.error(requestError.message);
+      toast.error(getErrorMessage(requestError));
       throw requestError;
     }
   };
@@ -83,11 +85,13 @@ export default function ManageEvents() {
         method: "DELETE",
         auth: true,
       });
-      toast.success(data.message || "Event deleted successfully");
+      toast.success(
+        typeof data?.message === "string" ? data.message : "Event deleted successfully"
+      );
       setDeleting(null);
       await loadEvents();
     } catch (requestError) {
-      toast.error(requestError.message);
+      toast.error(getErrorMessage(requestError));
     } finally {
       setRemoving(false);
     }

@@ -6,7 +6,7 @@ import { FiCalendar, FiSearch } from "react-icons/fi";
 import EmptyState from "@/components/events/EmptyState";
 import EventCard from "@/components/events/EventCard";
 import EventGridSkeleton from "@/components/events/EventGridSkeleton";
-import { apiRequest } from "@/lib/api";
+import { apiRequest, getErrorMessage } from "@/lib/api";
 import { EVENT_TYPES } from "@/lib/events";
 
 export default function EventsBrowser() {
@@ -36,12 +36,14 @@ export default function EventsBrowser() {
 
     apiRequest(`/events/upcoming${query ? `?${query}` : ""}`)
       .then((data) => {
-        if (active) setEvents(Array.isArray(data) ? data : []);
+        if (active) {
+          setEvents(Array.isArray(data) ? data.filter((event) => event && event._id) : []);
+        }
       })
       .catch((requestError) => {
         if (active) {
-          setError(requestError.message);
-          toast.error(requestError.message);
+          setError(getErrorMessage(requestError));
+          toast.error(getErrorMessage(requestError));
         }
       })
       .finally(() => {

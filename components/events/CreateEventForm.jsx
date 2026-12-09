@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import EventForm from "@/components/events/EventForm";
-import { apiRequest } from "@/lib/api";
+import { apiRequest, getErrorMessage } from "@/lib/api";
 
 export default function CreateEventForm() {
   const router = useRouter();
@@ -15,11 +15,13 @@ export default function CreateEventForm() {
         body: values,
         auth: true,
       });
-      toast.success(data.message || "Event created successfully");
+      toast.success(
+        typeof data?.message === "string" ? data.message : "Event created successfully"
+      );
       router.push("/events");
       router.refresh();
     } catch (error) {
-      toast.error(error.message);
+      toast.error(getErrorMessage(error));
       throw error;
     }
   };

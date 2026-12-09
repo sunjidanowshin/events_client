@@ -6,7 +6,7 @@ import { FiCalendar } from "react-icons/fi";
 import EmptyState from "@/components/events/EmptyState";
 import EventCard from "@/components/events/EventCard";
 import EventGridSkeleton from "@/components/events/EventGridSkeleton";
-import { apiRequest } from "@/lib/api";
+import { apiRequest, getErrorMessage } from "@/lib/api";
 
 export default function JoinedEvents() {
   const [events, setEvents] = useState([]);
@@ -20,14 +20,18 @@ export default function JoinedEvents() {
       .then((data) => {
         if (!active) return;
 
-        const list = Array.isArray(data) ? [...data] : [];
+        const list = Array.isArray(data)
+          ? data
+              .filter((entry) => entry && entry.eventId)
+              .map((entry) => ({ ...entry, _id: entry.eventId }))
+          : [];
         list.sort((a, b) => new Date(a.eventDate) - new Date(b.eventDate));
         setEvents(list);
       })
       .catch((requestError) => {
         if (active) {
-          setError(requestError.message);
-          toast.error(requestError.message);
+          setError(getErrorMessage(requestError));
+          toast.error(getErrorMessage(requestError));
         }
       })
       .finally(() => {
@@ -62,7 +66,7 @@ export default function JoinedEvents() {
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {events.map((event) => (
-        <EventCard key={event._id} event={{ ...event, _id: event.eventId }} />
+        <EventCard key={event._id} event={event} />
       ))}
     </div>
   );

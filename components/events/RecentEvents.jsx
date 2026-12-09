@@ -6,7 +6,7 @@ import { FiCalendar } from "react-icons/fi";
 import EmptyState from "@/components/events/EmptyState";
 import EventCard from "@/components/events/EventCard";
 import EventGridSkeleton from "@/components/events/EventGridSkeleton";
-import { apiRequest } from "@/lib/api";
+import { apiRequest, getErrorMessage } from "@/lib/api";
 
 export default function RecentEvents() {
   const [events, setEvents] = useState([]);
@@ -18,12 +18,14 @@ export default function RecentEvents() {
 
     apiRequest("/events/upcoming?limit=6")
       .then((data) => {
-        if (active) setEvents(Array.isArray(data) ? data : []);
+        if (active) {
+          setEvents(Array.isArray(data) ? data.filter((event) => event && event._id) : []);
+        }
       })
       .catch((requestError) => {
         if (active) {
-          setError(requestError.message);
-          toast.error(requestError.message);
+          setError(getErrorMessage(requestError));
+          toast.error(getErrorMessage(requestError));
         }
       })
       .finally(() => {
