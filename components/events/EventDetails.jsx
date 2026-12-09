@@ -46,6 +46,8 @@ export default function EventDetails({ id }) {
   const [error, setError] = useState("");
   const [joining, setJoining] = useState(false);
   const [joined, setJoined] = useState(false);
+  const [checkingJoined, setCheckingJoined] = useState(false);
+  const signedIn = Boolean(session?.user);
 
   useEffect(() => {
     let active = true;
@@ -66,7 +68,37 @@ export default function EventDetails({ id }) {
     };
   }, [id]);
 
+  useEffect(() => {
+    if (!signedIn) {
+      setJoined(false);
+      setCheckingJoined(false);
+      return;
+    }
+
+    let active = true;
+    setCheckingJoined(true);
+
+    apiRequest("/joined-events", { auth: true })
+      .then((data) => {
+        if (!active) return;
+        const list = Array.isArray(data) ? data : [];
+        setJoined(list.some((entry) => entry && String(entry.eventId) === String(id)));
+      })
+      .catch(() => {
+        if (active) setJoined(false);
+      })
+      .finally(() => {
+        if (active) setCheckingJoined(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [id, signedIn]);
+
   const handleJoin = async () => {
+    if (joining || joined) return;
+
     if (!session?.user) {
       router.push(`/login?redirect=${encodeURIComponent(`/events/${id}`)}`);
       return;
@@ -172,10 +204,10 @@ export default function EventDetails({ id }) {
           <button
             type="button"
             onClick={handleJoin}
-            disabled={past || joining || isPending || joined}
+            disabled={past || joining || checkingJoined || isPending || joined}
             className="btn btn-primary mt-7 w-full gap-2"
           >
-            {joining ? (
+            {joining || checkingJoined ? (
               <span className="loading loading-spinner loading-sm" />
             ) : (
               <FiUsers />
@@ -184,11 +216,13 @@ export default function EventDetails({ id }) {
               ? "Event ended"
               : joined
                 ? "Joined"
-                : joining
-                  ? "Joining..."
-                  : isPending
-                    ? "Checking account..."
-                    : "Join Event"}
+                : checkingJoined
+                  ? "Checking..."
+                  : joining
+                    ? "Joining..."
+                    : isPending
+                      ? "Checking account..."
+                      : "Join Event"}
           </button>
 
           {!session?.user && !isPending && !past ? (
