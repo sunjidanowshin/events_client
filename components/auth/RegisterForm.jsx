@@ -7,6 +7,7 @@ import toast from "react-hot-toast";
 import { FiImage, FiLock, FiMail, FiUser, FiUserPlus } from "react-icons/fi";
 import AuthShell from "@/components/auth/AuthShell";
 import FormField from "@/components/auth/FormField";
+import { getErrorMessage } from "@/lib/api";
 import { signUp } from "@/lib/auth-client";
 import {
   isValidEmail,
@@ -68,7 +69,7 @@ export default function RegisterForm({ redirectTo = "/" }) {
     setLoading(false);
 
     if (error) {
-      const message = error.message || "Registration failed. Please try again.";
+      const message = getErrorMessage(error, "Registration failed. Please try again.");
       setServerError(message);
       toast.error(message);
       return;

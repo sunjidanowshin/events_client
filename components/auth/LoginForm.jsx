@@ -8,6 +8,7 @@ import { FcGoogle } from "react-icons/fc";
 import { FiLock, FiLogIn, FiMail } from "react-icons/fi";
 import AuthShell from "@/components/auth/AuthShell";
 import FormField from "@/components/auth/FormField";
+import { getErrorMessage } from "@/lib/api";
 import { signIn } from "@/lib/auth-client";
 import { isValidEmail, safeRedirect } from "@/lib/validation";
 
@@ -54,7 +55,10 @@ export default function LoginForm({ redirectTo = "/" }) {
     setLoading(false);
 
     if (error) {
-      const message = error.message || "Login failed. Please check your email and password.";
+      const message = getErrorMessage(
+        error,
+        "Login failed. Please check your email and password."
+      );
       setServerError(message);
       toast.error(message);
       return;
@@ -74,7 +78,10 @@ export default function LoginForm({ redirectTo = "/" }) {
     });
 
     if (error) {
-      const message = error.message || "Google login could not start. Please try again.";
+      const message = getErrorMessage(
+        error,
+        "Google login could not start. Please try again."
+      );
       setGoogleLoading(false);
       setServerError(message);
       toast.error(message);
