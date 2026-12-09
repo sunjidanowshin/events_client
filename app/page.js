@@ -9,6 +9,7 @@ import {
   FiUsers,
 } from "react-icons/fi";
 import NewsletterForm from "@/components/NewsletterForm";
+import EventImage from "@/components/events/EventImage";
 import RecentEvents from "@/components/events/RecentEvents";
 import SectionHeading from "@/components/SectionHeading";
 
@@ -130,11 +131,10 @@ export default function HomePage() {
 
           <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
             <div className="absolute -inset-3 rounded-[2rem] bg-primary/25 blur-2xl" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <EventImage
               src="https://images.unsplash.com/photo-1526976668912-1a811878dd37?auto=format&fit=crop&w=1200&q=80"
               alt="Volunteers sitting together at an outdoor community event"
-              className="relative aspect-[4/3] w-full rounded-3xl border border-white/15 object-cover shadow-2xl"
+              className="relative aspect-[4/3] w-full rounded-3xl border border-white/15 shadow-2xl"
             />
             <div className="absolute -bottom-5 left-5 hidden rounded-2xl bg-base-100 px-4 py-3 text-base-content shadow-xl sm:block">
               <p className="text-xs font-bold uppercase tracking-wider text-primary">Be the change</p>
@@ -196,17 +196,13 @@ export default function HomePage() {
 
           <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {gallery.map((photo) => (
-              <div
+              <EventImage
                 key={photo.src}
-                className="aspect-square overflow-hidden rounded-2xl bg-base-300"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={photo.src}
-                  alt={photo.alt}
-                  className="h-full w-full object-cover transition duration-500 hover:scale-105"
-                />
-              </div>
+                src={photo.src}
+                alt={photo.alt}
+                className="aspect-square rounded-2xl"
+                imgClassName="transition duration-500 hover:scale-105"
+              />
             ))}
           </div>
         </div>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { FiImage } from "react-icons/fi";
 
-export default function EventImage({ src, alt, className = "" }) {
+export default function EventImage({ src, alt, className = "", imgClassName = "" }) {
   const [failed, setFailed] = useState(false);
   const showFallback = !src || failed;
 
@@ -21,7 +21,7 @@ export default function EventImage({ src, alt, className = "" }) {
           alt={alt || "Event image"}
           onError={() => setFailed(true)}
           loading="lazy"
-          className="h-full w-full object-cover"
+          className={`h-full w-full object-cover ${imgClassName}`}
         />
       )}
     </div>
