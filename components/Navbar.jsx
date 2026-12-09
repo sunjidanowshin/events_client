@@ -11,6 +11,7 @@ import {
   FiMenu,
   FiPlusCircle,
   FiSettings,
+  FiUser,
   FiUsers,
   FiX,
 } from "react-icons/fi";
@@ -20,6 +21,7 @@ import { getErrorMessage } from "@/lib/api";
 import { signOut, useSession } from "@/lib/auth-client";
 
 const privateLinks = [
+  { href: "/profile", label: "Profile", icon: FiUser },
   { href: "/create-event", label: "Create Event", icon: FiPlusCircle },
   { href: "/manage-events", label: "Manage Events", icon: FiSettings },
   { href: "/joined-events", label: "Joined Events", icon: FiUsers },

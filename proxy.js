@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-const privateRoutes = ["/create-event", "/manage-events", "/joined-events"];
+const privateRoutes = ["/profile", "/create-event", "/manage-events", "/joined-events"];
 
 export function proxy(request) {
   const { pathname, search } = request.nextUrl;
@@ -26,5 +26,5 @@ export function proxy(request) {
 }
 
 export const config = {
-  matcher: ["/create-event/:path*", "/manage-events/:path*", "/joined-events/:path*"],
+  matcher: ["/profile/:path*", "/create-event/:path*", "/manage-events/:path*", "/joined-events/:path*"],
 };
